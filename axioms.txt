@@ -1,0 +1,19 @@
+'IsingTerwilliger.f2Char_sq' does not depend on any axioms
+'IsingTerwilliger.f2Char_add' does not depend on any axioms
+'IsingTerwilliger.f2_switching_prod_nonneg' depends on axioms: [propext]
+'IsingTerwilliger.ZOmega.omega_cyclotomic' does not depend on any axioms
+'IsingTerwilliger.ZOmega.omega_cube' does not depend on any axioms
+'IsingTerwilliger.ZOmega.twoCos3_cube_fourier' does not depend on any axioms
+'IsingTerwilliger.ZOmega.z3_nonneg_bochner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.ZOmega.z3_sign_barrier_refutes_pos_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.ZOmega.z3_nonneg_modulus_sq_le' depends on axioms: [propext, Quot.sound]
+'IsingTerwilliger.odd_cyclic_cos_negative_quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.odd_modulus_two_inv' depends on axioms: [propext, Quot.sound]
+'IsingTerwilliger.agl1_sharp_two_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.crossRatio_agl1_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.anharmonic_s3_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.is3AP_iff_crossRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.equianharmonic_stabilizer_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.equianharmonic_at_most_one_orbit' depends on axioms: [propext, Quot.sound]
+'IsingTerwilliger.terwilliger_dimension_collapse_mod6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.terwilliger_exact_orbits_primes_5_to_43' does not depend on any axioms

@@ -1,0 +1,7 @@
+name = "IsingTerwilliger"
+version = "1.0.0"
+defaultTargets = ["IsingTerwilliger"]
+
+[[lean_lib]]
+name = "IsingTerwilliger"
+moreLeanArgs = ["-DautoImplicit=false"]

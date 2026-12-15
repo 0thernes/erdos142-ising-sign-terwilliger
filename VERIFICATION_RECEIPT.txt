@@ -1,0 +1,30 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: IsingTerwilliger ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\07_ising_sign_and_terwilliger_crossratio
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.79s)
+'IsingTerwilliger.f2Char_sq' does not depend on any axioms
+'IsingTerwilliger.f2Char_add' does not depend on any axioms
+'IsingTerwilliger.f2_switching_prod_nonneg' depends on axioms: [propext]
+'IsingTerwilliger.ZOmega.omega_cyclotomic' does not depend on any axioms
+'IsingTerwilliger.ZOmega.omega_cube' does not depend on any axioms
+'IsingTerwilliger.ZOmega.twoCos3_cube_fourier' does not depend on any axioms
+'IsingTerwilliger.ZOmega.z3_nonneg_bochner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.ZOmega.z3_sign_barrier_refutes_pos_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.ZOmega.z3_nonneg_modulus_sq_le' depends on axioms: [propext, Quot.sound]
+'IsingTerwilliger.odd_cyclic_cos_negative_quadrant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.odd_modulus_two_inv' depends on axioms: [propext, Quot.sound]
+'IsingTerwilliger.agl1_sharp_two_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.crossRatio_agl1_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.anharmonic_s3_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.is3AP_iff_crossRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.equianharmonic_stabilizer_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.equianharmonic_at_most_one_orbit' depends on axioms: [propext, Quot.sound]
+'IsingTerwilliger.terwilliger_dimension_collapse_mod6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsingTerwilliger.terwilliger_exact_orbits_primes_5_to_43' does not depend on any axioms
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (0.83s)
+[PASS] leanchecker --fresh IsingTerwilliger: exit=0 (38.64s)
+[PASS] leanexport (10,315,087 B in 1.41s) -> nanoda_bin 0.4.19 (Rust kernel, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (1.08s)
+       nanoda output: Checked 2251 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 0.89s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition

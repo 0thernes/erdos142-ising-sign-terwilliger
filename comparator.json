@@ -1,0 +1,21 @@
+{
+  "schema_version": "palomar-comparator-0.4",
+  "package": "IsingTerwilliger",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "challenge": "lean/Challenge.lean",
+  "solution": "lean/Solution.lean",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_custom_axioms": true,
+  "targets": [
+    "IsingTerwilligerChallenge.challenge_z3_sign_barrier",
+    "IsingTerwilligerChallenge.challenge_crossRatio_agl1_invariant",
+    "IsingTerwilligerChallenge.challenge_is3AP_iff_crossRatio",
+    "IsingTerwilligerChallenge.challenge_terwilliger_dimension_collapse_mod6"
+  ]
+}

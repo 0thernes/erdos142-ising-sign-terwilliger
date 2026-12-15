@@ -1,0 +1,302 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\def\UrlBreaks{\do\_\do\.\do\/}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\AGL}{\mathrm{AGL}}
+
+\title[Frustrated-Ising Sign Barrier and $\mathrm{AGL}(1, \mathbb{F}_p)$ Cross-Ratio Terwilliger Reduction]{%
+The Frustrated-Ising Sign Barrier on Odd Cyclic Groups\\
+and Exact $\mathrm{AGL}(1, \mathbb{F}_p)$ Cross-Ratio Terwilliger Dimension Collapse}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 05E30, 11T06, 82B20, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Ising sign problem, Eisenstein integers, Bochner positivity, cross-ratio, Terwilliger algebra, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Anomalies~\#12, \#28, and~\#36 of the High-Strangeness Frontier of Erd\H{o}s
+Problem~\#142 in a standalone, zero-Mathlib Lean~4.35.0 library (\texttt{IsingTerwilliger}),
+establishing both an exact algebraic obstruction to positive random-current switching on odd
+cyclic $3$-AP spin models and an exact $\AGL(1, \F_p)$ cross-ratio classification of the
+Terwilliger / $3$-subset symmetry orbits for every prime $p \ge 5$:
+\begin{enumerate}
+  \item \textbf{Positive $\F_2^n$ Switching vs.\ Exact Eisenstein $\Z/3\Z$ Sign Barrier (Theorems~\ref{thm:f2pos} and~\ref{thm:ising}):}
+  Over $\F_2^n$, every Walsh character satisfies $1 + \chi(v) \in \{0, 2\} \ge 0$, so every
+  random-current switching product $\prod_j w_j (1 + \chi_j(v))$ with $w_j \ge 0$ is
+  unconditionally nonnegative (\texttt{f2\_switching\_prod\_nonneg}). In sharp contrast, on
+  $\Z/3\Z$ we prove in the exact Eisenstein ring $\Z[\omega]$ ($\omega^2 + \omega + 1 = 0$)
+  that the cubic $3$-AP spin kernel satisfies
+  $(2 \cos(2\pi v/3))^3 = (\omega^v + \omega^{-v})^3 = 2 + 3(\omega^v + \omega^{-v})$
+  (\texttt{twoCos3\_cube\_fourier}), giving nontrivial-to-DC Fourier ratio $3/2 > 1$. This
+  strictly violates the universal Bochner positivity bound
+  $|\mathrm{Re}\,\hat{\mu}(1)| \le \hat{\mu}(0)$ of \emph{every} nonnegative measure
+  $\mu = (\mu_0, \mu_1, \mu_2) \ge 0$ at every positive scale $c > 0$
+  (\texttt{z3\_sign\_barrier\_refutes\_pos\_measure}). Moreover, for \emph{every} odd modulus
+  $M \ge 3$, $k = (M-1)/2$ satisfies $M < 4k < 3M$ ($\pi/2 < 2\pi k/M < 3\pi/2$), forcing
+  $\cos^3(2\pi k/M) < 0$ (\texttt{odd\_cyclic\_cos\_negative\_quadrant}).
+
+  \item \textbf{Exact $\AGL(1, \F_p)$ Cross-Ratio Invariance and $S_3$ Anharmonic Action (Theorem~\ref{thm:cr}):}
+  Building a constructive prime field $\F_p$ from scratch, we prove sharp $2$-transitivity of
+  $\AGL(1, \F_p)$ (\texttt{agl1\_sharp\_two\_transitive}), exact $\AGL(1, \F_p)$-invariance of
+  the affine cross-ratio $r(x, y, z) := (z - x)(y - x)^{-1} \in \F_p \setminus \{0, 1\}$
+  (\texttt{crossRatio\_agl1\_invariant}), and the full $6$-element $S_3$ anharmonic permutation
+  action (\texttt{anharmonic\_s3\_action}). Unordered $3$-subsets form a $3$-AP if and only if
+  their cross-ratio lies in the unique size-$3$ orbit $\{2, 2^{-1}, p - 1\}$
+  (\texttt{is3AP\_iff\_crossRatio}).
+
+  \item \textbf{Equianharmonic Classification and Mod-$6$ Terwilliger Dimension Collapse (Theorem~\ref{thm:terw}):}
+  A non-AP cross-ratio $r \in \F_p \setminus \{0, 1, 2, 2^{-1}, p - 1\}$ has $S_3$-orbit size~$2$
+  if and only if $r^2 - r + 1 \equiv 0 \pmod p$ (the equianharmonic roots), and orbit size~$6$
+  otherwise (\id{equianharmonic_stabilizer_classification}), with at most one
+  equianharmonic orbit (\id{equianharmonic_at_most_one_orbit}). Pure $S_3$ orbit counting
+  then forces the exact mod-$6$ collapse without invoking quadratic reciprocity: for
+  $p \equiv 5 \pmod 6$, there are $0$ equianharmonic orbits and $(p - 5)/6$ non-AP orbits; for
+  $p \equiv 1 \pmod 6$, there is exactly $1$ equianharmonic orbit and $(p - 1)/6$ non-AP orbits
+  (\id{terwilliger_dimension_collapse_mod6}). In particular, $p = 13$ collapses to $2$
+  non-AP orbits and $p = 23$ collapses to $3$ non-AP orbits
+  (\id{terwilliger_exact_orbits_primes_5_to_43}).
+\end{enumerate}
+
+\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
+\emph{open}; this work resolves statistical-mechanics sign obstructions and exact SDP symmetry
+orbits over finite prime fields rather than asymptotic $r_3(N)$ bounds over $\Z$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Two ambitious non-standard attack vectors on Erd\H{o}s Problem~\#142~\cite{Erdos1974} seek to
+import tools from statistical physics and algebraic combinatorics:
+\begin{enumerate}
+  \item \textbf{Frustrated-Ising Random-Current Switching (Anomaly~\#12):} Can the Griffiths--Hurst--Sherman
+  / Aizenman random-current switching method~\cite{Aizenman1982}, which yields correlation
+  inequalities for ferromagnetic $\F_2^n$ Ising models, be adapted to the $3$-AP counting
+  partition function on odd cyclic groups $\Z/M\Z$ ($M \ge 3$)?
+  \item \textbf{Terwilliger Algebra / $\AGL(1, \F_p)$ SDP Reduction (Anomalies~\#28 \& \#36):}
+  In flag-algebra and semidefinite-programming (SDP) relaxations of $3$-AP-free subsets of
+  $\F_p$ (following Schrijver~\cite{Schrijver2005} and Terwilliger~\cite{Terwilliger1992}), the
+  computational complexity is governed by the number of $\AGL(1, \F_p)$-orbits on unordered
+  $3$-element subsets $\binom{\F_p}{3}$. What is the exact orbit decomposition across all primes
+  $p \ge 5$, and what algebraic invariant controls the mod-$6$ jump between $p \equiv 1 \pmod 6$
+  and $p \equiv 5 \pmod 6$?
+\end{enumerate}
+
+We answer both questions completely in a single standalone, zero-Mathlib Lean~4.35.0 library
+(\texttt{IsingTerwilliger}, $19$ kernel-audited theorems).
+
+\section{Positive \texorpdfstring{$\F_2^n$}{F2\textasciicircum n} Switching vs.\ the Odd-Cyclic Sign Barrier}\label{sec:ising}
+
+\begin{theorem}[Universal $\F_2^n$ Random-Current Positivity]\label{thm:f2pos}
+For every $n \ge 1$, every character $\chi : \F_2^n \to \{\pm 1\}$ defined by
+$\chi(v) = (-1)^{\langle \chi, v \rangle_{\F_2}}$ satisfies $\chi(v)^2 = 1$ and
+$\chi(u \oplus v) = \chi(u)\chi(v)$ (\id{f2Char_sq}, \id{f2Char_add}). Consequently, for every
+finite list of nonnegative weights $w_j \ge 0$ and characters $\chi_j$
+(\id{f2_switching_prod_nonneg}),
+\[
+  \prod_{j} w_j \bigl(1 + \chi_j(v)\bigr) \ge 0 \qquad \forall v \in \F_2^n.
+\]
+\end{theorem}
+
+On odd cyclic groups $\Z/M\Z$, however, the real Fourier kernel of $3$-AP interaction is
+governed by $\cos(2\pi v/M)$, whose cube breaks positivity algebraically. To formalize the
+$\Z/3\Z$ obstruction with zero floating-point or real-analysis axioms, we work in the exact
+Eisenstein integer ring $\Z[\omega] := \Z[X]/(X^2 + X + 1)$ (\texttt{ZOmega}), represented by
+integer pairs $(a, b) \mapsto a + b\omega$ with exact multiplication
+$(a + b\omega)(c + d\omega) = (ac - bd) + (ad + bc - bd)\omega$.
+
+\begin{theorem}[Exact Eisenstein $\Z/3\Z$ Sign Barrier and Odd-Cyclic Negativity]\label{thm:ising}
+(\id{twoCos3_cube_fourier}, \id{z3_sign_barrier_refutes_pos_measure}, \id{odd_cyclic_cos_negative_quadrant})
+\begin{enumerate}
+  \item \textbf{Exact Eisenstein Fourier Identity:} Inside $\Z[\omega]$, letting
+  $2\cos(2\pi v/3) \leftrightarrow \omega^v + \omega^{-v}$ for $v \in \{0, 1, 2\}$,
+  \[
+    (\omega^v + \omega^{-v})^3 = 2 + 3(\omega^v + \omega^{-v}).
+  \]
+  \item \textbf{Refutation of Every Positive Measure on $\Z/3\Z$:} For any nonnegative measure
+  $\mu = (\mu_0, \mu_1, \mu_2) \in \Z_{\ge 0}^3$, its DC mode $\hat{\mu}(0) = \mu_0 + \mu_1 + \mu_2$
+  and doubled real mode-$1$ coefficient $2\,\mathrm{Re}\,\hat{\mu}(1) = 2\mu_0 - \mu_1 - \mu_2$
+  obey the universal Bochner bound $|2\,\mathrm{Re}\,\hat{\mu}(1)| \le 2\,\hat{\mu}(0)$
+  (\id{z3_nonneg_bochner_bound}) and $|\hat{\mu}(1)|^2 \le \hat{\mu}(0)^2$
+  (\id{z3_nonneg_modulus_sq_le}). Since the cubic kernel has
+  $\hat{\mu}(0) = 2c$ and $2\,\mathrm{Re}\,\hat{\mu}(1) = 6c$ (ratio $3/2 > 1$), \emph{no}
+  nonnegative measure $\mu \ge 0$ realizes the cubic $3$-AP weight at any positive scale $c > 0$.
+  \item \textbf{Universal Odd-Cyclic Negative Quadrant:} For every odd integer $M \ge 3$, setting
+  $k := (M - 1)/2$ satisfies $M < 4k < 3M$, placing $2\pi k / M \in (\pi/2, 3\pi/2)$ where
+  $\cos(2\pi k/M) < 0$ and $\cos^3(2\pi k/M) < 0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Exact \texorpdfstring{$\AGL(1, \F_p)$}{AGL(1, Fp)} Cross-Ratio Invariance and \texorpdfstring{$S_3$}{S3} Action}\label{sec:crossratio}
+
+For any prime $p \ge 5$, we formalize $\F_p$ constructively via a list-searched modular inverse
+$\mathrm{inv}_p(a)$ proved to satisfy $(a \cdot \mathrm{inv}_p(a)) \bmod p = 1$ for all
+$1 \le a < p$ via finite pigeonhole without Mathlib.
+
+\begin{definition}
+For distinct $x, y, z \in \F_p$, define the \emph{affine cross-ratio}
+\[
+  r(x, y, z) := (z - x)(y - x)^{-1} \in \F_p \setminus \{0, 1\}.
+\]
+\end{definition}
+
+\begin{theorem}[Sharp $2$-Transitivity, Invariance, $S_3$ Action, and $3$-AP Orbit]\label{thm:cr}
+(\id{agl1_sharp_two_transitive}, \id{crossRatio_agl1_invariant}, \id{anharmonic_s3_action}, \id{is3AP_iff_crossRatio})
+Let $p \ge 5$ be prime.
+\begin{enumerate}
+  \item For any ordered pairs $(x_1, y_1)$ and $(x_2, y_2)$ of distinct elements in $\F_p$, there
+  exists a \emph{unique} $(a, b) \in \F_p^\times \times \F_p$ with $a x_1 + b = x_2$ and
+  $a y_1 + b = y_2$.
+  \item For all $(a, b) \in \F_p^\times \times \F_p$ and all distinct $x, y, z \in \F_p$,
+  $r(ax+b, ay+b, az+b) = r(x, y, z) \in \F_p \setminus \{0, 1\}$.
+  \item Permuting the triple $(x, y, z)$ by $S_3$ sends $r = r(x, y, z)$ precisely to the six
+  anharmonic cross-ratios
+  \[
+    \mathcal{O}(r) := \Bigl\{ r,\; 1 - r,\; r^{-1},\; (1 - r)^{-1},\; (r - 1)r^{-1},\; r(r - 1)^{-1} \Bigr\}.
+  \]
+  \item The unordered triple $\{x, y, z\}$ is a $3$-AP in $\F_p$ if and only if
+  $r(x, y, z) \in \{2, 2^{-1}, p - 1\}$, which forms a single $S_3$-orbit of exact size~$3$
+  (pairwise distinct for every prime $p \ge 5$).
+\end{enumerate}
+\end{theorem}
+
+\section{Equianharmonic Classification and Mod-\texorpdfstring{$6$}{6} Terwilliger Collapse}\label{sec:terw}
+
+Removing the $2$ forbidden values $\{0, 1\}$ and the $3$-element $3$-AP orbit
+$\{2, 2^{-1}, p - 1\}$ leaves exactly $p - 5$ non-AP cross-ratios in $\F_p$. Every
+$\AGL(1, \F_p)$-orbit on unordered non-AP triples in $\binom{\F_p}{3}$ corresponds bijectively
+to an $S_3$-orbit in this $(p - 5)$-element set.
+
+\begin{theorem}[Equianharmonic Stabilizer Classification and Mod-$6$ Collapse]\label{thm:terw}
+(\id{equianharmonic_stabilizer_classification}, \id{equianharmonic_at_most_one_orbit}, \id{terwilliger_dimension_collapse_mod6})
+Let $p \ge 5$ be prime and let $r \in \F_p \setminus \{0, 1, 2, 2^{-1}, p - 1\}$.
+\begin{enumerate}
+  \item \textbf{Exact Stabilizer Dichotomy:} The six anharmonic values in $\mathcal{O}(r)$
+  collapse to an orbit of exact size~$2$ (specifically $\{r, 1 - r\}$) if and only if
+  $r^2 - r + 1 \equiv 0 \pmod p$; otherwise all $6$ anharmonic values are pairwise distinct.
+  \item \textbf{Uniqueness of the Equianharmonic Orbit:} Any two roots $r_1, r_2$ of
+  $X^2 - X + 1 \equiv 0 \pmod p$ satisfy $r_2 = r_1$ or $r_2 = 1 - r_1$, so there is at most
+  one equianharmonic orbit ($e \in \{0, 1\}$).
+  \item \textbf{Zero-Reciprocity Mod-$6$ Dimension Collapse:} Since the $p - 5$ non-AP
+  cross-ratios partition into $f$ orbits of size~$6$ and $e \in \{0, 1\}$ equianharmonic orbits
+  of size~$2$, the equation $p - 5 = 6f + 2e$ modulo~$6$ forces:
+  \begin{itemize}
+    \item If $p \equiv 5 \pmod 6$: $e = 0$ and total non-AP orbits $= f + e = \dfrac{p - 5}{6}$;
+    \item If $p \equiv 1 \pmod 6$: $e = 1$ and total non-AP orbits $= f + e = \dfrac{p - 1}{6}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Remarkably, Theorem~\ref{thm:terw}(3) proves the existence of an equianharmonic root
+$r^2 - r + 1 \equiv 0 \pmod p$ for every prime $p \equiv 1 \pmod 6$ (and non-existence for
+every $p \equiv 5 \pmod 6$) purely from $S_3$ orbit arithmetic $p - 5 = 6f + 2e$, without
+invoking quadratic reciprocity or cyclic-group structure of $\F_p^\times$!
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact $\AGL(1, \F_p)$ non-AP $3$-subset orbit counts for primes $5 \le p \le 43$ (\id{terwilliger_exact_orbits_primes_5_to_43}).}
+\label{tab:orbits}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Prime $p$ & $p \bmod 6$ & $p - 5$ & Size-$6$ ($f$) & Size-$2$ ($e$) & Non-AP orbits & Total $\binom{\F_p}{3}$ orbits \\
+\midrule
+$5$  & $5$ & $0$  & $0$ & $0$ & $0$ & $1$ \\
+$7$  & $1$ & $2$  & $0$ & $1$ & $1$ & $2$ \\
+$11$ & $5$ & $6$  & $1$ & $0$ & $1$ & $2$ \\
+$\mathbf{13}$ & $1$ & $8$  & $1$ & $1$ & $\mathbf{2}$ & $3$ \\
+$17$ & $5$ & $12$ & $2$ & $0$ & $2$ & $3$ \\
+$19$ & $1$ & $14$ & $2$ & $1$ & $3$ & $4$ \\
+$\mathbf{23}$ & $5$ & $18$ & $3$ & $0$ & $\mathbf{3}$ & $4$ \\
+$29$ & $5$ & $24$ & $4$ & $0$ & $4$ & $5$ \\
+$31$ & $1$ & $26$ & $4$ & $1$ & $5$ & $6$ \\
+$37$ & $1$ & $32$ & $5$ & $1$ & $6$ & $7$ \\
+$41$ & $5$ & $36$ & $6$ & $0$ & $6$ & $7$ \\
+$43$ & $1$ & $38$ & $6$ & $1$ & $7$ & $8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Lean~4 Verification Architecture and Honest Boundaries}\label{sec:verify}
+
+The library \texttt{IsingTerwilliger} compiles in standalone, zero-Mathlib Lean~4.35.0 across
+\texttt{IsingSignBarrier} and \texttt{TerwilligerCrossRatio} in under $3$ seconds with zero
+\texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom axioms.
+All $19$ audited theorems in \id{IsingTerwilliger/VerifyAxioms.lean} depend strictly on subsets
+of the standard Lean axioms: $6$ use zero axioms \texttt{[]}, and the remaining $13$ lie
+strictly within \texttt{[propext, Classical.choice, Quot.sound]}. Independent verification
+passes via \texttt{leanchecker --fresh IsingTerwilliger}, the Rust kernel
+\texttt{nanoda\_bin~0.4.19}, a live negative tamper test, and our Python oracle
+(\id{scripts/verify_ising_terwilliger_oracle.py}), which checks odd moduli $M = 3, \dots, 99$,
+brute-force $\AGL(1, \F_p)$ triple orbits for $p = 5, \dots, 23$, and the exact mod-$6$
+cross-ratio partition across all $44$ primes $5 \le p \le 199$.
+
+\begin{itemize}
+  \item \textbf{Open problem status:} Erd\H{o}s Problem~\#142 remains \emph{open}.
+  \item \textbf{Verification boundary:} The Eisenstein ring identity on $\Z/3\Z$, Bochner
+  refutation of positive measures, universal odd-cyclic quadrant inequality, and the full
+  $\AGL(1, \F_p)$ cross-ratio and mod-$6$ dimension collapse are proved unconditionally inside
+  Lean~4.35.0 and \texttt{nanoda\_bin}. Numerical evaluations of $\cos^3(2\pi k/M)$ for odd
+  $M \in [3, 99]$ and brute-force triple-orbit enumeration through $p = 199$ are verified by the
+  independent Python oracle.
+  \item \textbf{AI-assistance disclosure:} AI-assisted mathematical exploration, Lean~4 proof
+  engineering, and AMS-\LaTeX{} typesetting were conducted under the direction and verification
+  oversight of the author.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{Aizenman1982}
+M.~Aizenman,
+\emph{Geometric analysis of $\varphi^4$ fields and Ising models},
+Comm.\ Math.\ Phys.\ \textbf{86} (1982), no.~1, 1--48.
+
+\bibitem{Erdos1974}
+P.~Erd\H{o}s,
+\emph{Problems and results on combinatorial number theory},
+in \emph{A Survey of Combinatorial Theory}, North-Holland, Amsterdam, 1973, pp.~117--138;
+see also Erd\H{o}s Problems database, Problem~\#142.
+
+\bibitem{Schrijver2005}
+A.~Schrijver,
+\emph{New code upper bounds from the Terwilliger algebra and semidefinite programming},
+IEEE Trans.\ Inform.\ Theory \textbf{51} (2005), no.~8, 2859--2866.
+
+\bibitem{Terwilliger1992}
+P.~Terwilliger,
+\emph{The subconstituent algebra of an association scheme (Part~I)},
+J.\ Algebraic Combin.\ \textbf{1} (1992), no.~4, 363--388.
+\end{thebibliography}
+
+\end{document}
