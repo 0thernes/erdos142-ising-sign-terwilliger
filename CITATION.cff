@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
 title: "The Frustrated-Ising Sign Barrier on Odd Cyclic Groups and Exact AGL(1, F_p) Cross-Ratio Terwilliger Dimension Collapse"
-version: "1.0.0"
+version: "1.0.1"
+commit: "02864008d5754b983d9a0dcf0474a9401b2adcaa"
+doi: "10.5281/zenodo.25241438"
 date-released: "2026-12-15"
 authors:
   - family-names: "Donahue"
